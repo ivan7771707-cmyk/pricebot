@@ -169,7 +169,7 @@ jobs:
               # Telegram allows only a short caption with a photo.
               # For a longer article, publish the headline with the photo and
               # follow it with the complete article as regular text messages.
-              f.write(text if len(text) <= 1000 else text.splitlines()[0][:1000])
+              f.write(text if len(text) <= 1000 else "")
           with open("telegram_edit_id.txt", "w", encoding="utf-8") as f:
               f.write("" if edit_message_id in (None, "") else str(edit_message_id))
           if len(text) > 1000:
